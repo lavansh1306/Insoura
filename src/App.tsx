@@ -39,6 +39,9 @@ export interface Item {
   name: string;
   selected: boolean;
   value: number;
+  quantity: number;
+  isCustom?: boolean;
+  photos?: string[];
   condition: string;
   monthlyFee: number;
 }
@@ -144,7 +147,7 @@ export default function App() {
         date: new Date().toLocaleDateString("en-IN"),
         totalValue: updatedFlat.items.reduce(
           (sum, item) =>
-            item.selected ? sum + item.value : sum,
+            item.selected ? sum + item.value * (item.quantity || 1) : sum,
           0,
         ),
         monthlyFee: updatedFlat.items.reduce(

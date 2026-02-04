@@ -183,3 +183,45 @@
 html {
   font-size: var(--font-size);
 }
+
+/* Laptop / Desktop adjustments */
+@media (min-width: 1024px) {
+  :root {
+    /* larger containers for laptop/desktop */
+    --container-sm: 32rem; /* 512px */
+    --container-md: 72rem; /* 1152px */
+    /* slight typographic scale-up on larger screens */
+    --text-base: 1.0625rem;
+    --text-lg: 1.125rem;
+    --text-2xl: 1.75rem;
+  }
+
+  /* ensure common utility classes expand on wide viewports */
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+
+  /* center app content by default on large screens */
+  .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* make the bottom navigation narrower on wide screens */
+  nav.fixed.bottom-0 .max-w-md {
+    max-width: 48rem;
+  }
+
+  /* gentle spacing adjustments for desktop forms / headers */
+  .p-4 {
+    padding: 1rem;
+  }
+
+  .p-6 {
+    padding: 1.5rem;
+  }
+}

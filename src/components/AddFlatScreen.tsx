@@ -73,13 +73,15 @@ export default function AddFlatScreen({ onSubmit, onBack }: AddFlatScreenProps) 
           <label className="block text-sm font-medium text-slate-700 mb-2">
             Full Address
           </label>
-          <textarea
+          <select
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            placeholder="e.g., 123 MG Road, Koramangala, Bangalore 560034"
-            rows={3}
-            className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-blue-600 resize-none"
-          />
+            className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-blue-600"
+          >
+            <option value="">Select society</option>
+            <option value="Abode Valley">Abode Valley</option>
+            <option value="Estancia">Estancia</option>
+          </select>
         </div>
 
         <div>
